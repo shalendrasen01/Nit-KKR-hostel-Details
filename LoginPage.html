@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    
+}
+.container{
+    width:350px;
+    background:linear-gradient(135deg,black,white);
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+h2{
+    color:white;
+    text-align:center;
+    margin-bottom:15px;
+}
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    background:#1e3c72;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+button:hover{
+    background:#2a5298;
+}
+.toggle{
+    text-align:center;
+    margin-top:12px;
+    cursor:pointer;
+    color:#1e3c72;
+    font-size:14px;
+}
+.hidden{
+    display:none;
+}
+.captchaBox{
+    background:white;
+    padding:8px;
+    border-radius:5px;
+    text-align:center;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    
+    <div id="loginForm">
+        <h2>Student Login</h2>
+
+        <input type="email" id="loginEmail" placeholder="Email" required>
+        <input type="password" id="loginPass" placeholder="Password" required>
+
+        
+        <div class="captchaBox" id="captchaQuestion"></div>
+        <input type="number" id="captchaAnswer" placeholder="Enter Answer">
+
+        <button onclick="validateLogin()">Login</button>
+
+        <div class="toggle" onclick="showSignup()">Don't have an account? Signup</div>
+    </div>
+
+    
+    <div id="signupForm" class="hidden">
+        <h2>Create Account</h2>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <input type="password" placeholder="Confirm Password" required>
+
+        <button onclick="alert('Signup Successful (Demo)')">Sign</button>
+
+        <div class="toggle" onclick="showLogin()">Already have an account? Login</div>
+    </div>
+
+</div>
+
+<script>
+let num1, num2, correctAnswer;
+
+function generateCaptcha(){
+    num1 = Math.floor(Math.random()*10)+1;
+    num2 = Math.floor(Math.random()*10)+1;
+    correctAnswer = num1 + num2;
+
+    document.getElementById("captchaQuestion").innerHTML =
+        num1 + " + " + num2 + " = ";
+}
+
+generateCaptcha();
+
+function validateLogin(){
+
+    let userAnswer = document.getElementById("captchaAnswer").value;
+
+    if(userAnswer == ""){
+        alert("Please solve the captcha");
+        return;
+    }
+
+    if(parseInt(userAnswer) === correctAnswer){
+        alert("Login Successful!");
+        window.location.href="LeaveForm.html";
+    }
+    else{
+        alert("Wrong Captcha! Try again");
+        generateCaptcha();
+        document.getElementById("captchaAnswer").value="";
+    }
+}
+
+function showSignup(){
+    document.getElementById("loginForm").classList.add("hidden");
+    document.getElementById("signupForm").classList.remove("hidden");
+}
+function showLogin(){
+    document.getElementById("signupForm").classList.add("hidden");
+    document.getElementById("loginForm").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>

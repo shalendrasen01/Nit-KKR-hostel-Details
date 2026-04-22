@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave-Form</title>
+    
+</head>
+<style>
+  .bg {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    backdrop-filter: blur(5px);
+    padding: 20px;
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyLpbxPQKyjYBpttnFexbR4uVDRs4JAzKtjg&s');
+
+    background-size: cover;
+      
+    
+
+  }
+  .Leaveform {
+    background-color: rgba(253, 248, 248, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 600px;
+    margin: auto;
+    box-sizing: border-box;
+  }
+
+</style>
+<body>
+  <div class="bg">
+  <div class="Leaveform">
+  <fieldset id="leave-form">
+      <legend><h2>Leave Application Form</h2></legend>
+      
+    <form action =" " method="GET" autocomplete="on" novalidate="yes">
+      <label for="Registration" >Student Name:</label>
+      <input type="text" id="name" name="name" required><br><br>
+      <label for="Roll no">Roll No:</label>
+      <input type="number" id="rollno" name="rollno" required><br><br>
+      <label for="email">E-Mail:</label>
+      <input for="email" type="email" id="email" name="email" required><br><br>
+      <label for="Phone number">Phone Number:</label>
+      <input type="tel" id="phone" name="phone"  pattern="+91-12345-67890" placeholder="+91-12345-67890"><br><br>
+      
+      <label for="Leave Date">Leave Date:</label>
+      <input type="date" id="leavedate" name="leavedate" required minlength="4-02-2026"><br><br>
+      <label for="Return Date">Return Date:</label>
+      <input type="date" id="returndate" name="returndate" required maxlength="'20-04-2026"><br><br>
+      <label for="Reason">Reason for Leave:</label><br>
+      <input type="radio" id="personal" name="reason" value="personal" required>Personal<br>
+      <input type="radio"id="medical"name=reason value="medical"required>Medical<br>
+      <input type="radio"id="urgent"name="reason" value="urgent"required>Urgent<br>
+      
+      <input type="radio"id="other"name="reason" value="other"required>Other<br>
+      <script>
+        if(document.getElementById("other").checked){
+          document.write("please specify reason:<br>");
+          document.write('<textarea id="otherreason" name="otherreason" rows="4" cols="50"></textarea><br><br>');
+        }
+
+      </script>
+
+      <label for="Location">Location to Visit:</label><br>
+      <input type="checkbox" id="location" name="location" required>London<br>
+      <input type="checkbox" id="location" name="location" required>Zurich<br>
+      <input type="checkbox" id="location" name="location" required>Madrid<br>
+      <input type="checkbox" id="location" name="location" required>New York<br>
+      <input type="checkbox" id="location" name="location" required>others<br><br>
+      <script>
+        if(document.getElementById("location").checked){
+          document.write("please specify location:<br>");
+          document.write('<textarea id="otherlocation" name="otherlocation" rows="4" cols="50"></textarea><br><br>');
+        }
+      </script>
+      <label>select Location</label>
+      <input list="location">
+      <datalist id="locations">
+        <option value="London">
+        <option value="Zurich">
+        <option value="Madrid">
+        <option value="New York">
+        </datalist>
+        <br><br>
+
+       
+      
+      <input type="button" onclick="alert('Form submitted successfully!')" value="Submit">
+        <!-- add captcha(sum of 2 numbers) use js -->
+         
+
+         
+
+    </fieldset>
+    </div>
+    </div>
+    </form>   
+    
+</body>
+</html>

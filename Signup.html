@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            text-align: center;
+            color: #fff;
+            font-size: 1.9em;
+            font-weight: 600;
+            margin-bottom: 28px;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #e0e0e0;
+            font-size: 0.85em;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #a1c4fd;
+            box-shadow: 0 0 8px rgba(161, 196, 253, 0.4);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .error-msg {
+            color: #ff6b6b;
+            font-size: 0.8em;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .success-msg {
+            color: #6bff9e;
+            font-size: 0.88em;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(90deg, #00c6ff 0%, #0072ff 100%);
+            border: none;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 1.05em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(0, 114, 255, 0.4);
+            margin-top: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 114, 255, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            color: #d1d1d1;
+            font-size: 0.9em;
+        }
+
+        .login-link a {
+            color: #fff;
+            font-weight: 600;
+            text-decoration: underline;
+            margin-left: 5px;
+        }
+
+        .login-link a:hover {
+            color: #a1c4fd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2> Create Account</h2>
+
+        <div class="form-group">
+            <label for="signupUsername">Username</label>
+            <input type="text" id="signupUsername" placeholder="Choose a username">
+            <div class="error-msg" id="errUsername">Username is required.</div>
+        </div>
+
+        <div class="form-group">
+            <label for="signupEmail">Email Address</label>
+            <input type="email" id="signupEmail" placeholder="you@example.com">
+            <div class="error-msg" id="errEmail">Enter a valid email address.</div>
+            <div class="error-msg" id="errEmailTaken">This email is already registered.</div>
+        </div>
+
+        <div class="form-group">
+            <label for="signupPass">Password</label>
+            <input type="password" id="signupPass" placeholder="Create a password (min 6 chars)">
+            <div class="error-msg" id="errPass">Password must be at least 6 characters.</div>
+        </div>
+
+        <div class="form-group">
+            <label for="signupConfirm">Confirm Password</label>
+            <input type="password" id="signupConfirm" placeholder="Re-enter the same password">
+            <div class="error-msg" id="errConfirm">Passwords do not match.</div>
+        </div>
+
+        <button class="btn" onclick="handleSignup()">Sign Up</button>
+        <div class="success-msg" id="signupSuccess">✅ Account created! Redirecting to login...</div>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="LoginPage.html">Login</a>
+        </div>
+    </div>
+
+    <script>
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function showErr(id, msg) {
+            const el = document.getElementById(id);
+            if (msg) el.textContent = msg;
+            el.style.display = 'block';
+        }
+
+        function hideAll() {
+            ['errUsername', 'errEmail', 'errEmailTaken', 'errPass', 'errConfirm', 'signupSuccess']
+                .forEach(id => document.getElementById(id).style.display = 'none');
+        }
+
+        function handleSignup() {
+            hideAll();
+
+            const username = document.getElementById('signupUsername').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const pass = document.getElementById('signupPass').value;
+            const confirm = document.getElementById('signupConfirm').value;
+
+            let valid = true;
+
+            if (!username) {
+                showErr('errUsername');
+                valid = false;
+            }
+
+            if (!isValidEmail(email)) {
+                showErr('errEmail');
+                valid = false;
+            }
+
+            if (pass.length < 6) {
+                showErr('errPass');
+                valid = false;
+            }
+
+            if (pass !== confirm) {
+                showErr('errConfirm');
+                valid = false;
+            }
+
+            if (!valid) return;
+
+            // Check if email already registered
+            const users = JSON.parse(localStorage.getItem('users') || '{}');
+            if (users[email]) {
+                showErr('errEmailTaken');
+                return;
+            }
+
+            // Save user — same key format as LoginPage.html uses
+            users[email] = { name: username, password: pass };
+            localStorage.setItem('users', JSON.stringify(users));
+
+            document.getElementById('signupSuccess').style.display = 'block';
+
+            // Redirect to login page after 1.5 seconds
+            setTimeout(() => {
+                window.location.href = 'LoginPage.html';
+            }, 1500);
+        }
+
+        // Allow pressing Enter to submit
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') handleSignup();
+        });
+    </script>
+
+</body>
+
+</html>

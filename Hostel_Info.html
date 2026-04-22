@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NIT Hostel Information Portal</title>
+  <link rel="stylesheet" href="Hostelinfo.css">
+</head>
+<body>
+
+  <header>
+    <img src="https://nitkkr.ac.in/wp-content/uploads/2022/01/24131961_285405678647849_426967072086000359_o.jpg" alt="NIT Kurukshetra Logo" class="logo" > 
+        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d27658.93571818817!2d76.81802239999999!3d29.940121599999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1769573839861!5m2!1sen!2sin" width="100" height="100"  style="border:10px" allowfullscreen="" loading="" referrerpolicy="no-referrer-when-downgrade" ></iframe>
+
+    <marquee><h1> NIT Kurukshetra</h1>
+
+    <p>Comprehensive Hostel Details for First-Year Students</p>
+    </marquee>
+  </header>
+
+  <nav class="nav-container">
+    <h2>Quick Navigation</h2>
+    <div class="nav-grid">
+      <input type="Hostel" list="hostels" placeholder="Select Hostel">
+      <datalist id="hostels">
+        <option value="H-1 Abhimanyu Bhawan">
+        <option value="H-2 Bhishma Bhawan">
+        <option value="H-3 Chakradhar Bhawan">
+        <option value="H-4 Dronacharya Bhawan">
+        <option value="H-5 Eklavya Bhawan">
+        <option value="H-6 Fanibhushan Bhawan">
+        <option value="H-7 Girivar Bhawan">
+        <option value="H-8 Harihar Bhawan">
+        <option value="H-9 Indivar Bhawan">
+        <option value="H-10 Visvesvaraya Bhawan">
+        <option value="H-11 Vivekananda Bhawan">
+      </datalist>
+      <a href="#h1" class="nav-link">H-1 Abhimanyu Bhawan</a>
+      <a href="#h2" class="nav-link">H-2 Bhishma Bhawan</a>
+      <a href="#h3" class="nav-link">H-3 Chakradhar Bhawan</a>
+      <a href="#h4" class="nav-link">H-4 Dronacharya Bhawan</a>
+      <a href="#h5" class="nav-link">H-5 Eklavya Bhawan</a>
+      <a href="#h6" class="nav-link">H-6 Fanibhushan Bhawan</a>
+      <a href="#h7" class="nav-link">H-7 Girivar Bhawan</a>
+      <a href="#h8" class="nav-link">H-8 Harihar Bhawan</a>
+      <a href="#h9" class="nav-link">H-9 Indivar Bhawan</a>
+      <a href="#h10" class="nav-link">H-10 Visvesvaraya Bhawan</a>
+      <a href="#h11" class="nav-link">H-11 Vivekananda Bhawan</a>
+      <a href="LoginPage.html" class="nav-link" id="leave-form-link">Leave Form</a>
+      
+    </div>
+  </nav>
+  
+
+  <main class="container">
+
+    <!-- H-1 Abhimanyu Bhawan -->
+    <section class="hostel-card" id="h1">
+      <div class="hostel-image"><img src="data:image/jpeg;base64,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" alt="Abhimanyu Bhawan"></div>
+      <div class="hostel-content">
+        <div class="hostel-header"><h3 class="hostel-name">Abhimanyu Bhawan (H-1)</h3></div>
+
+        <table class="info-table">
+          <thead>
+            <tr><th>Seater Type</th><th>Number of Rooms</th><th>Total Students</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Triple-Seater</td><td>76</td><td>228</td></tr>
+          </tbody>
+        </table>
+
+        <h4 class="section-title">Overview</h4>
+        <ul>
+          <li>Triple-storey building with A & B blocks.</li>
+          <li>3 LAN connections per room for internet.</li>
+          <li>Dining hall and common room available.</li>
+          <li>Beautiful lawns and 30 CCTV cameras.</li>
+        </ul>
+
+        <h4 class="section-title">Staff Overview</h4>
+        <ul>
+          <li>Supervisor & Assistant Supervisor (9 AM–10 PM).</li>
+          <li>Security guards, night watchman, mess & MTW staff.</li>
+          <li>Dedicated sweepers and gardeners for upkeep.</li>
+        </ul>
+
+        <h4 class="section-title">Facilities</h4>
+        <ul>
+          <li>LED TV, T.T., Carom, Chess, Wi-Fi & newspapers.</li>
+          <li>Badminton & Volleyball courts; benches in lawns.</li>
+        </ul>
+
+        <div class="contact-info">
+          <strong> Contact:</strong> 74043-92231<br>
+          <strong>Email:</strong> abhimanyubhawan@gmail.com
+        </div>
+      </div>
+    </section>
+
+    <!-- H-2 Bhishma Bhawan -->
+    <section class="hostel-card" id="h2">
+      <div class="hostel-image"><img src="images/h2.jpg" alt="Bhishma Bhawan"></div>
+      <div class="hostel-content">
+        <div class="hostel-header"><h3 class="hostel-name">Bhishma Bhawan (H-2)</h3></div>
+
+        <table class="info-table">
+          <thead>
+            <tr><th>Seater Type</th><th>Number of Rooms</th><th>Total Students</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Triple-Seater</td><td>79</td><td>237</td></tr>
+            <tr><td>Single-Seater</td><td>3</td><td>9</td></tr>
+          </tbody>
+        </table>
+
+        <h4 class="section-title">Overview</h4>
+        <ul>
+          <li>Triple-storey building, A & B blocks, 82 rooms total.</li>
+          <li>LAN connections, dining hall, lawns & CCTV surveillance.</li>
+        </ul>
+
+        <h4 class="section-title">Staff Overview</h4>
+        <ul>
+          <li>Supervisors (9 AM–10 PM), 3-shift security + night watchman.</li>
+          <li>Mess & MTW staff; sweepers and 2 gardeners.</li>
+        </ul>
+
+        <h4 class="section-title">Facilities</h4>
+        <ul>
+          <li>49" LED TV, T.T., Carom, Chess, Wi-Fi & newspapers.</li>
+          <li>2 badminton courts, Volleyball ground, 5 benches in lawns.</li>
+        </ul>
+
+        <div class="contact-info">
+          <strong>📞 Contact:</strong> 98961-71966<br>
+          <strong>📧 Email:</strong> hostel2nit@gmail.com
+        </div>
+      </div>
+    </section>
+
+    <!-- H-3 Chakradhar Bhawan -->
+    <section class="hostel-card" id="h3">
+      <div class="hostel-image"><img src="images/h3.jpg" alt="Chakradhar Bhawan"></div>
+      <div class="hostel-content">
+        <div class="hostel-header"><h3 class="hostel-name">Chakradhar Bhawan (H-3)</h3></div>
+
+        <table class="info-table">
+          <thead>
+            <tr><th>Seater Type</th><th>Number of Rooms</th><th>Total Students</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Triple-Seater</td><td>82</td><td>246</td></tr>
+            <tr><td>Single-Seater</td><td>2</td><td>2</td></tr>
+          </tbody>
+        </table>
+
+        <h4 class="section-title">Overview</h4>
+        <ul>
+          <li>Triple-storey building (A & B blocks).</li>
+          <li>3 LAN connections per room, dining hall, lawns & CCTV.</li>
+        </ul>
+
+        <h4 class="section-title">Staff Overview</h4>
+        <ul>
+          <li>Supervisors available 9 AM–10 PM.</li>
+          <li>Security guards in shifts, mess & cleaning staff.</li>
+        </ul>
+
+        <h4 class="section-title">Facilities</h4>
+        <ul>
+          <li>43" LED TV, T.T., Carom, Chess, Wi-Fi, Newspapers.</li>
+          <li>2 badminton courts (1 cemented), Volleyball ground, benches.</li>
+        </ul>
+
+        <div class="contact-info">
+          <strong>📞 Contact:</strong> 99919-15145<br>
+          <strong>📧 Email:</strong> nithostel3@gmail.com
+        </div>
+      </div>
+    </section>
+
+    <!-- H-4 Dronacharya Bhawan -->
+    <section class="hostel-card" id="h4">
+      <div class="hostel-image"><img src="images/h4.jpg" alt="Dronacharya Bhawan"></div>
+      <div class="hostel-content">
+        <div class="hostel-header"><h3 class="hostel-name">Dronacharya Bhawan (H-4)</h3></div>
+
+        <table class="info-table">
+          <thead>
+            <tr><th>Seater Type</th><th>Number of Rooms</th><th>Total Students</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Single-Seater</td><td>240</td><td>240</td></tr>
+          </tbody>
+        </table>
+
+        <h4 class="section-title">Overview</h4>
+        <ul>
+          <li>Three-storey (A, B & C blocks) with lawns and security.</li>
+          <li>Dining hall, common room, 240 single rooms.</li>
+        </ul>
+
+        <h4 class="section-title">Facilities</h4>
+        <ul>
+          <li>LED TV, newspapers, magazines, Carom & Chess.</li>
+          <li>1 badminton & 1 volleyball court.</li>
+        </ul>
+
+        <div class="contact-info">
+          <strong>📧 Email:</strong> dronacharyabhawan4nit@gmail.com
+        </div>
+      </div>
+    </section>
+
+    <!-- H-5 Eklavya Bhawan -->
+    <section class="hostel-card" id="h5">
+      <div class="hostel-image"><img src="images/h5.jpg" alt="Eklavya Bhawan"></div>
+      <div class="hostel-content">
+        <div class="hostel-header"><h3 class="hostel-name">Eklavya Bhawan (H-5)</h3></div>
+
+        <table class="info-table">
+          <thead>
+            <tr><th>Seater Type</th><th>Number of Rooms</th><th>Total Students</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Single-Seater</td><td>240</td><td>240</td></tr>
+          </tbody>
+        </table>
+
+        <h4 class="section-title">Overview</h4>
+        <ul>
+          <li>Three-storey (A, B & C blocks) with lawns.</li>
+          <li>Dining hall, common room, 240 single rooms.</li>
+        </ul>
+
+        <h4 class="section-title">Facilities</h4>
+        <ul>
+          <li>LED TV, T.T., Carom, Chess, Newspaper & Magazines.</li>
+          <li>Concrete badminton court, Volleyball ground, benches.</li>
+        </ul>
+
+        <div class="contact-info">
+          <strong>📧 Email:</strong> hostelno.05@gmail.com
+        </div>
+      </div>
+    </section>
+
+    <!-- H-6 Fanibhushan Bhawan -->
+    <section class="hostel-card" id="h6">
+      <div class="hostel-image"><img src="images/h6.jpg" alt="Fanibhushan Bhawan"></div>
+      <div class="hostel-content">
+        <div class="hostel-header"><h3 class="hostel-name">Fanibhushan Bhawan (H-6)</h3></div>
+
+        <table class="info-table">
+          <thead>
+            <tr><th>Seater Type</th><th>Number of Rooms</th><th>Total Students</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Single-Seater</td><td>162</td><td>162</td></tr>
+          </tbody>
+        </table>
+
+        <h4 class="section-title">Overview</h4>
+        <ul>
+          <li>Three-storey (A, B & C blocks) with full CCTV & LAN.</li>
+          <li>Security, dining, and well-maintained lawns.</li>
+        </ul>
+
+        <h4 class="section-title">Facilities</h4>
+        <ul>
+          <li>LED TV, T.T., Carom, Chess, badminton, volleyball.</li>
+          <li>AC dining hall, geysers, fire extinguishers, washing machine.</li>
+        </ul>
+
+        <div class="contact-info">
+          <strong>📞 Contact:</strong> 7404719500, 9671987198<br>
+          <strong>📧 Email:</strong> fanibhushanbhawanh6@gmail.com
+        </div>
+      </div>
+    </section>
+   
+
+    <dialog id="leave-form-dialog">
+      <h3>Continue to Leave Form</h3>
+      <p>Please choose an option to proceed.</p>
+      <div>
+        <button type="button" id="leave-login-btn">Login</button>
+        <button type="button" id="leave-signup-btn">Sign Up</button>
+        <button type="button" id="leave-cancel-btn">Cancel</button>
+      </div>
+    </dialog>
+
+<footer>
+      <p>&copy; 2024 NIT Hostel Information. All rights reserved.</p>
+    </footer>
+  </div>
+  
